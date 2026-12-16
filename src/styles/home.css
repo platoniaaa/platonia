@@ -864,3 +864,23 @@ body {
   .landing .svc p { margin-top: 6px; font-size: 14px; line-height: 1.4; }
   .landing .svc .arrow { display: none; }
 }
+
+/* Servicios simples, solo texto */
+.landing .svc.wide,
+.landing .svc.tall,
+.landing .svc.tall:last-child {
+  aspect-ratio: auto;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 0;
+}
+.landing a.svc { background: white; }
+.landing .svc.wide .svc-text,
+.landing .svc.tall .svc-text,
+.landing .svc.tall:last-child .svc-text { order: 0; flex: none; width: auto; padding: 28px; }
+@media (max-width: 700px) {
+  .landing .svc.wide .svc-text,
+  .landing .svc.tall .svc-text,
+  .landing .svc.tall:last-child .svc-text { padding: 20px; }
+}

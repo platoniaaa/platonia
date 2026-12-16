@@ -40,12 +40,10 @@ const services = [
           <div class="svc-grid">
             {services.map(([name, value, desc, image], i) => (
               <a class={`svc svc-${image} ${i < 2 ? "wide" : "tall"} fade-up`} href="#contacto" data-service={value}>
-                <img src={`/img/servicios/${image}.webp`} alt="" loading="lazy" />
                 <div class="svc-text">
                   <h3>{name}</h3>
                   <p>{desc}</p>
                 </div>
-                {i >= 2 && <span class="arrow" aria-hidden="true">↗</span>}
               </a>
             ))}
           </div>
