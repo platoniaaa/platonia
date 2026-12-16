@@ -97,9 +97,9 @@
 
   /* Scrollbar */
   ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: var(--night); }
-  ::-webkit-scrollbar-thumb { background: var(--plum-800); border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--plum); }
+  ::-webkit-scrollbar-track { background: #f5f5f7; }
+  ::-webkit-scrollbar-thumb { background: #c1c3cc; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #9b9eaa; }
 }
 
 @layer components {

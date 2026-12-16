@@ -33,7 +33,7 @@ const serviceOptions = [
       <select name="servicio" id="servicio" required>
         <option value="">Selecciona una opción</option>
         {serviceOptions.map((service) => (
-          <option>{service}</option>
+          <option value={service}>{service}</option>
         ))}
       </select>
     </label>
@@ -41,6 +41,22 @@ const serviceOptions = [
       ¿Qué te gustaría resolver?
       <textarea name="dolor" rows="3" required></textarea>
     </label>
+    <fieldset class="meeting">
+      <legend>Agendar reunión (opcional)</legend>
+      <label>
+        Día
+        <input type="date" name="fecha" />
+      </label>
+      <label>
+        Hora (Chile)
+        <select name="hora">
+          <option value="">Cualquiera</option>
+          {["09:00", "10:00", "11:00", "12:00", "15:00", "16:00", "17:00"].map((h) => (
+            <option value={h}>{h}</option>
+          ))}
+        </select>
+      </label>
+    </fieldset>
     <button type="submit" class="pill">
       Enviar mensaje
     </button>
@@ -59,6 +75,11 @@ const serviceOptions = [
   const formFields = document.getElementById("form-fields")!;
   const successMsg = document.getElementById("form-success")!;
   const errorMsg = document.getElementById("form-error")!;
+
+  // Solo se pueden pedir reuniones desde mañana
+  const dateInput = form.querySelector<HTMLInputElement>('input[name="fecha"]')!;
+  const tomorrow = new Date(Date.now() + 86400000);
+  dateInput.min = tomorrow.toLocaleDateString("en-CA");
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -83,6 +104,13 @@ const serviceOptions = [
       errorMsg.classList.remove("hidden");
       setTimeout(() => errorMsg.classList.add("hidden"), 3000);
       return;
+    }
+
+    // La reunión pedida viaja al comienzo del mensaje
+    const fecha = formData.get("fecha");
+    if (fecha) {
+      const hora = formData.get("hora") || "sin preferencia de hora";
+      payload.dolor = `[Reunión solicitada: ${fecha}, ${hora} (Chile)] ${payload.dolor}`;
     }
 
     const submitBtn = form.querySelector(
