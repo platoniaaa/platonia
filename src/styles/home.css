@@ -952,3 +952,16 @@ body {
 @media (min-width: 701px) and (max-width: 960px) {
   .landing .row nav { gap: 14px; font-size: 13px; }
 }
+
+/* Páginas separadas */
+.landing .page { width: min(92%, 860px); margin-inline: auto; padding: 56px 0; }
+.landing .page h1 { font-size: clamp(36px, 5vw, 56px); text-align: left; margin: 0 0 28px; }
+.landing .page#novedades { padding-top: 56px; }
+.landing .detail { padding: 28px; margin-bottom: 16px; border-radius: 22px; background: #f5f5f7; scroll-margin-top: 80px; }
+.landing .detail h2 { font-size: 24px; margin: 0 0 8px; text-align: left; }
+.landing .detail p { margin: 0 0 8px; color: #4a4a52; }
+.landing .cta { text-align: center; width: min(92%, 860px); margin-inline: auto; padding: 56px 0; }
+.landing .cta p { margin: 0 0 20px; }
+/* Las páginas cortas llenan la pantalla, sin franja oscura abajo */
+.landing { min-height: 100vh; }
+body:has(.landing) { background: #fff; }

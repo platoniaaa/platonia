@@ -1,0 +1,41 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ChatBot from "../components/ChatBot.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import ContactForm from "../components/ContactForm.astro";
+import "../styles/home.css";
+---
+
+<Layout
+  title="Contacto | Platonia"
+  description="Escríbenos o agenda una reunión de diagnóstico gratis."
+>
+  <div class="landing">
+    <SiteHeader />
+    <div class="contact">
+      <section id="contacto">
+        <div>
+          <h2>Hablemos de tu proyecto.</h2>
+          <p>La primera reunión de diagnóstico es gratis.</p>
+          <a href="mailto:contacto@platonia.cl">contacto@platonia.cl</a>
+          <br />
+          <a href="https://wa.me/56997076130">WhatsApp +56 9 9707 6130</a>
+          <p>Santiago, Chile</p>
+        </div>
+        <ContactForm />
+      </section>
+    </div>
+    <footer>
+      © Platonia · Santiago, Chile<a href="#">Volver arriba ↑</a>
+    </footer>
+  </div>
+  <ChatBot />
+</Layout>
+<script is:inline>
+  (() => {
+    // Deja elegido el servicio desde el que se llegó
+    const service = new URLSearchParams(location.search).get("servicio");
+    const select = document.querySelector("#servicio");
+    if (service && [...select.options].some((o) => o.value === service)) select.value = service;
+  })();
+</script>

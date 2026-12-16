@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ChatBot from "../components/ChatBot.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import CtaContact from "../components/CtaContact.astro";
+import { services } from "../lib/services.js";
+import "../styles/home.css";
+---
+
+<Layout
+  title="Servicios | Platonia"
+  description="Páginas web, automatización, reportería, integración de sistemas y desarrollo a medida."
+>
+  <div class="landing">
+    <SiteHeader />
+    <section class="page">
+      <h1>Servicios.</h1>
+      {services.map(([name, value, desc, key, long]) => (
+        <article class="detail fade-up" id={key}>
+          <h2>{name}</h2>
+          <p>{long}</p>
+          <a class="link" href={`/contacto?servicio=${encodeURIComponent(value)}`}>Consultar por este servicio</a>
+        </article>
+      ))}
+    </section>
+    <CtaContact />
+    <footer>
+      © Platonia · Santiago, Chile<a href="#">Volver arriba ↑</a>
+    </footer>
+  </div>
+  <ChatBot />
+</Layout>

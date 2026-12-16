@@ -1,21 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ChatBot from "../components/ChatBot.astro";
-import ContactForm from "../components/ContactForm.astro";
+import CtaContact from "../components/CtaContact.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import { services } from "../lib/services.js";
 import "../styles/home.css";
-// Para publicar una novedad, agrégala arriba de esta lista: [fecha, título, texto]
-const news = [
-  ["Diciembre 2026", "Agenda tu reunión en la web", "Elige día y hora en el formulario y te confirmamos."],
-  ["Diciembre 2026", "Sitio en cuatro idiomas", "Ahora nos puedes leer en español, inglés, portugués y alemán."],
-];
-const services = [
-  ["Páginas web a medida", "Presencia Digital", "Sitios para mostrar, vender y atender a tus clientes.", "web"],
-  ["Automatización", "Automatización", "Convierte consultas en respuestas listas para revisar.", "ia"],
-  ["Reportería y consultoría", "ERP-CRM", "Indicadores y reportes para decidir con datos.", "gestion"],
-  ["Integración de sistemas", "Integración", "Conecta tu tienda, facturación y bodega.", "integracion"],
-  ["Desarrollo a medida", "Desarrollo a Medida", "Software adaptado a tus procesos.", "desarrollo"],
-];
 ---
 
 <Layout>
@@ -31,7 +20,7 @@ const services = [
           equipo tenga más tiempo para sus clientes.
         </p>
         <div class="actions">
-          <a class="pill" href="#contacto">
+          <a class="pill" href="/contacto">
             Pedir diagnóstico gratis
           </a>
           <a class="link" href="#servicios">
@@ -44,7 +33,7 @@ const services = [
         <section id="servicios" aria-label="Servicios">
           <div class="svc-grid">
             {services.map(([name, value, desc, image], i) => (
-              <a class={`svc svc-${image} ${i < 2 ? "wide" : "tall"} fade-up`} href="#contacto" data-service={value}>
+              <a class={`svc svc-${image} ${i < 2 ? "wide" : "tall"} fade-up`} href={`/servicios#${image}`}>
                 <div class="svc-text">
                   <h3>{name}</h3>
                   <p>{desc}</p>
@@ -90,18 +79,6 @@ const services = [
           </div>
         </div>
       </section>
-      <section id="novedades">
-        <h2 class="fade-up">Novedades.</h2>
-        <div class="news">
-          {news.map(([date, title, text]) => (
-            <article class="fade-up">
-              <small>{date}</small>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
       <section id="por-que-platonia" class="why fade-up">
         <h2>¿Por qué Platonia?</h2>
         <p>
@@ -110,19 +87,7 @@ const services = [
           soluciones que puedes ampliar a medida que creces.
         </p>
       </section>
-      <div class="contact">
-        <section id="contacto">
-          <div>
-            <h2>Hablemos de tu proyecto.</h2>
-            <p>La primera reunión de diagnóstico es gratis.</p>
-            <a href="mailto:contacto@platonia.cl">contacto@platonia.cl</a>
-            <br />
-            <a href="https://wa.me/56997076130">WhatsApp +56 9 9707 6130</a>
-            <p>Santiago, Chile</p>
-          </div>
-          <ContactForm />
-        </section>
-      </div>
+      <CtaContact />
     </div>
     <footer>
       © Platonia · Santiago, Chile<a href="#">Volver arriba ↑</a>
@@ -152,10 +117,5 @@ const services = [
       addEventListener("scroll", onScroll, { passive: true });
       onScroll();
     }
-    document.querySelectorAll(".svc").forEach((link) =>
-      link.addEventListener("click", () => {
-        $("#servicio").value = link.dataset.service;
-      }),
-    );
   })();
 </script>

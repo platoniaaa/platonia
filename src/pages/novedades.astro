@@ -1,0 +1,32 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ChatBot from "../components/ChatBot.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { news } from "../lib/news.js";
+import "../styles/home.css";
+---
+
+<Layout
+  title="Novedades | Platonia"
+  description="Noticias de Platonia."
+>
+  <div class="landing">
+    <SiteHeader />
+    <section class="page" id="novedades">
+      <h1>Novedades.</h1>
+      <div class="news">
+        {news.map(([date, title, text]) => (
+          <article class="fade-up">
+            <small>{date}</small>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <footer>
+      © Platonia · Santiago, Chile<a href="#">Volver arriba ↑</a>
+    </footer>
+  </div>
+  <ChatBot />
+</Layout>
