@@ -834,3 +834,33 @@ body {
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* Teléfono: tarjetas compactas en fila y esfera más grande */
+@media (max-width: 700px) {
+  .landing .hero { overflow: clip; }
+  .landing .hero-sphere { width: 130%; max-width: none; margin: 4px 0 0 -15%; }
+  .landing .services #servicios { width: calc(100% - 28px); padding: 24px 0 32px; }
+  .landing .svc-grid { gap: 12px; }
+  .landing .svc.wide,
+  .landing .svc.tall,
+  .landing .svc.tall:last-child {
+    flex-direction: row;
+    align-items: center;
+    min-height: 128px;
+    border-radius: 22px;
+  }
+  .landing .svc.wide .svc-text,
+  .landing .svc.tall .svc-text { order: -1; flex: 1; width: auto; min-width: 0; padding: 18px 0 18px 18px; }
+  .landing .svc.wide img,
+  .landing .svc.tall img {
+    position: static;
+    flex: 0 0 42%;
+    width: 42%;
+    height: 116px;
+    min-height: 0;
+    padding: 0 6px 0 0;
+  }
+  .landing .svc h3 { font-size: 17px; line-height: 1.2; }
+  .landing .svc p { margin-top: 6px; font-size: 14px; line-height: 1.4; }
+  .landing .svc .arrow { display: none; }
+}
