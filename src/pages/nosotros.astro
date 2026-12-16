@@ -13,26 +13,11 @@ const values = [
   ["Excelencia técnica", "Detrás de cada solución, cuidamos cada detalle."],
 ];
 
-const founders = [
-  {
-    name: "Ignacio Calderón",
-    role: "Fundador y CEO",
-    bio: "Ingeniero Civil Industrial de la USACH, especializado en automatización de procesos y ciencia de datos.",
-    photo: "/img/ignacio.jpg",
-  },
-  {
-    name: "Sebastián Quiroz",
-    role: "Cofundador",
-    bio: "Ingeniero Civil Informático de la Universidad Andrés Bello, especializado en análisis de datos e IA.",
-    photo: "/img/sebastian.webp",
-    initials: "SQ",
-  },
-];
 ---
 
 <Layout
-  title="Nosotros | Platonia — Startup tecnológica chilena para empresas y pymes"
-  description="Conoce a Platonia: una startup chilena que combina la sabiduría clásica de Platón con la inteligencia artificial para democratizar la tecnología en empresas de todos los tamaños."
+  title="Nosotros | Platonia — Empresa tecnológica chilena para empresas y pymes"
+  description="Conoce a Platonia: una empresa chilena que combina la sabiduría clásica de Platón con la inteligencia artificial para democratizar la tecnología en empresas de todos los tamaños."
 >
   <div class="landing">
     <SiteHeader />
@@ -40,7 +25,7 @@ const founders = [
       <h1>Somos <span>Platonia.</span></h1>
       <p>
         Nuestro nombre combina la sabiduría clásica de Platón con la inteligencia
-        artificial. Somos una startup chilena que busca poner las herramientas
+        artificial. Somos una empresa chilena que busca poner las herramientas
         más poderosas del mundo digital al alcance de las empresas, grandes y
         pequeñas.
       </p>
@@ -54,26 +39,9 @@ const founders = [
         </p>
       </section>
     </div>
-    <section id="equipo">
-      <h2 class="fade-up">Quiénes somos.</h2>
-      <div class="team">
-        {founders.map((f) => (
-          <div class="person fade-up">
-            {f.photo ? (
-              <img src={f.photo} alt={f.name} loading="lazy" />
-            ) : (
-              <div class="initials" aria-hidden="true">{f.initials}</div>
-            )}
-            <h3>{f.name}</h3>
-            <b>{f.role}</b>
-            <p>{f.bio}</p>
-          </div>
-        ))}
-      </div>
-    </section>
     <div class="light">
       <section id="valores">
-        <h2 class="fade-up">Lo que nos importa.</h2>
+        <h2 class="fade-up">Nuestra cultura.</h2>
         <div class="values">
           {values.map(([title, desc]) => (
             <div class="fade-up">
