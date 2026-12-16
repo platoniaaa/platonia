@@ -63,7 +63,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     })} />
   </head>
   <body class="antialiased overflow-x-hidden">
-    <Navbar />
+    {Astro.url.pathname !== "/" && <Navbar />}
     <main>
       <slot />
     </main>

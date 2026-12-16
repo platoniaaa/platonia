@@ -1,22 +1,314 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
-import ClientLogos from '../components/ClientLogos.astro';
-import CtaBanner from '../components/CtaBanner.astro';
-import ChatBot from '../components/ChatBot.astro';
-import WhyPlatonia from '../components/WhyPlatonia.astro';
-import ContactForm from '../components/ContactForm.astro';
-import Footer from '../components/Footer.astro';
+import Layout from "../layouts/Layout.astro";
+import ChatBot from "../components/ChatBot.astro";
+import ContactForm from "../components/ContactForm.astro";
+import "../styles/home.css";
+const services = [
+  [
+    "Páginas web a medida",
+    "Presencia Digital",
+    "Convierte visitas en pedidos con un sitio donde tus clientes puedan cotizar, reservar o comprar desde el celular.",
+    "M3 4H21V20H3ZM3 9H21M6 6.5H7",
+  ],
+  [
+    "Automatización con IA",
+    "Automatización",
+    "Clasifica consultas, extrae datos de documentos y prepara respuestas para que tu equipo las revise.",
+    "M10 3Q10 12 2 12Q10 12 10 21Q10 12 18 12Q10 12 10 3ZM19 2V8M16 5H22",
+  ],
+  [
+    "Gestión de negocio",
+    "ERP-CRM",
+    "Reúne ventas, pedidos e inventario en un panel para saber qué necesita atención.",
+    "M3 3V21H22M8 16V11M13 16V5M18 16V8",
+  ],
+  [
+    "Integración de sistemas",
+    "Integración",
+    "Conecta tu tienda con facturación y bodega para registrar cada venta una sola vez.",
+    "M9 14L15 8M8 9L12 5A5 5 0 0 1 19 12L16 15M16 15L12 19A5 5 0 0 1 5 12L8 9",
+  ],
+  [
+    "Desarrollo a medida",
+    "Desarrollo a Medida",
+    "Creamos aplicaciones para procesos propios de tu empresa, como aprobar compras o coordinar despachos.",
+    "M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21",
+  ],
+];
 ---
 
 <Layout>
-  <Hero />
-  <Services />
-  <ClientLogos />
-  <CtaBanner />
+  <div class="landing">
+    <header>
+      <div class="row">
+        <a class="logo" href="#">
+          <svg width="27" height="28" viewBox="0 0 36 36">
+            <path
+              fill="currentColor"
+              d="M1 35V1H21A12.5 12.5 0 0 1 21 26L14 29V19L21 17A4 4 0 0 0 21 9H10V33Z"
+            />
+          </svg>
+          Platonia
+        </a>
+        <nav>
+          <a href="#servicios">Servicios</a>
+          <a href="/nosotros">Nosotros</a>
+          <a href="#proceso">Cómo trabajamos</a>
+          <a href="#contacto">Contacto</a>
+          <button class="assistant">Asistente IA</button>
+          <a class="assistant" href="https://wa.me/56997076130">
+            WhatsApp
+          </a>
+        </nav>
+        <a class="pill" href="#contacto">
+          Conversemos
+        </a>
+        <button class="menu" aria-label="Menú" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </header>
+    <div>
+      <div class="hero">
+        <h1>
+          Tu pyme, <span>en automático.</span>
+        </h1>
+        <p>
+          Diseñamos sitios web y automatizamos procesos con IA para que tu
+          equipo tenga más tiempo para sus clientes.
+        </p>
+        <div class="actions">
+          <a class="pill" href="#contacto">
+            Pedir diagnóstico gratis
+          </a>
+          <a class="link" href="#servicios">
+            Ver servicios
+          </a>
+        </div>
+        <div class="laptop">
+          <div class="screen">
+            <svg
+              class="wall"
+              viewBox="0 0 850 510"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="a" x2=".8" y2="1">
+                  <stop stop-color="#96f6ff" />
+                  <stop offset=".3" stop-color="#0788fd" />
+                  <stop offset=".58" stop-color="#2514ae" />
+                  <stop offset=".83" stop-color="#c074ff" />
+                  <stop offset="1" stop-color="#ffb9de" />
+                </linearGradient>
+                <linearGradient id="b" x2=".3" y2="1">
+                  <stop stop-color="#fff" />
+                  <stop offset=".09" stop-color="#86e5ff" />
+                  <stop offset=".43" stop-color="#3052fa" />
+                  <stop offset=".82" stop-color="#24128c" />
+                  <stop offset="1" stop-color="#968bff" />
+                </linearGradient>
+              </defs>
+              <rect width="850" height="510" fill="url(#a)" />
+              <path
+                d="M-50 409Q230 -170 530 28T930 -140V560H-50Z"
+                fill="url(#b)"
+              />
+              <path d="M-30 600C300 50 680 760 880 -60V550Z" fill="url(#a)" />
+              <path d="M200 550Q750 490 890 220V560Z" fill="url(#b)" />
+            </svg>
+            <div class="app">
+              <div class="side">
+                <div class="dots">
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </div>
+                <b>Platonia</b>
+                <div>⊞　Resumen</div>
+                <div class="active">⌁　Automatizaciones</div>
+                <div>◎　Clientes</div>
+                <div>▤　Reportes</div>
+              </div>
+              <div class="panel" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="base"></div>
+        </div>
+        <div class="demo" aria-label="Ejemplos de automatización">
+          <button>Ventas</button>
+          <button>Reservas</button>
+          <button>Inventario</button>
+        </div>
+      </div>
+      <section id="clientes">
+        <p>Empresas que han confiado en Platonia</p>
+        <div class="brands">
+          {["arrimaq", "servipag", "curifor", "procesos360"].map((name) => (
+            <img src={`/img/clientes/${name}.png`} alt={name} loading="lazy" />
+          ))}
+        </div>
+      </section>
+      <div class="light">
+        <section id="servicios">
+          <h2>¿Qué necesita tu pyme?</h2>
+          <div class="grid">
+            {services.map(([name, value, desc, path]) => (
+              <article>
+                <svg viewBox="0 0 24 24">
+                  <path d={path} />
+                </svg>
+                <h3>{name}</h3>
+                <p>{desc}</p>
+                <a class="link" href="#contacto" data-service={value}>
+                  Consultar por este servicio
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+      <section id="proceso">
+        <h2>Así trabajamos contigo.</h2>
+        <div class="steps">
+          <div>
+            <b>01</b>
+            <h3>Escuchamos</h3>
+            <p>
+              Revisamos contigo qué tareas le quitan más tiempo a tu equipo.
+            </p>
+          </div>
+          <div>
+            <b>02</b>
+            <h3>Diseñamos</h3>
+            <p>
+              Acordamos qué vamos a construir, cuánto cuesta y qué queda para
+              después.
+            </p>
+          </div>
+          <div>
+            <b>03</b>
+            <h3>Construimos</h3>
+            <p>
+              Te mostramos los avances para que puedas probarlos y pedir
+              ajustes.
+            </p>
+          </div>
+          <div>
+            <b>04</b>
+            <h3>Te acompañamos</h3>
+            <p>
+              Capacitamos a tu equipo y te damos soporte después del
+              lanzamiento.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="por-que-platonia" class="why">
+        <h2>¿Por qué Platonia?</h2>
+        <p>
+          Partimos por lo que tu pyme necesita hoy. Acordamos un presupuesto
+          claro, aprovechamos las herramientas que ya usas y diseñamos
+          soluciones que puedes ampliar a medida que creces.
+        </p>
+      </section>
+      <div class="contact">
+        <section id="contacto">
+          <div>
+            <h2>Hablemos de tu proyecto.</h2>
+            <p>La primera reunión de diagnóstico es gratis.</p>
+            <a href="mailto:contacto@platonia.cl">contacto@platonia.cl</a>
+            <br />
+            <a href="https://wa.me/56997076130">WhatsApp +56 9 9707 6130</a>
+            <p>Santiago, Chile</p>
+          </div>
+          <ContactForm />
+        </section>
+      </div>
+    </div>
+    <footer>
+      © Platonia · Santiago, Chile<a href="#">Volver arriba ↑</a>
+    </footer>
+  </div>
   <ChatBot />
-  <WhyPlatonia />
-  <ContactForm />
-  <Footer />
 </Layout>
+<script is:inline>
+  (() => {
+    const $ = (s) => document.querySelector(s),
+      menu = $(".menu"),
+      nav = $("nav");
+    menu.onclick = () =>
+      menu.setAttribute("aria-expanded", nav.classList.toggle("open"));
+    $(".assistant").onclick = () =>
+      document.dispatchEvent(new CustomEvent("platonia:open-chat"));
+    const closeMenu = () => {
+      nav.classList.remove("open");
+      menu.setAttribute("aria-expanded", "false");
+    };
+    nav.onclick = closeMenu;
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !nav.classList.contains("open")) return;
+      closeMenu();
+      menu.focus();
+    });
+    const demos = [
+      [
+        "Nueva venta",
+        "Pedido recibido",
+        "Tienda online",
+        "Stock actualizado",
+        "Inventario sincronizado",
+        "Confirmación enviada",
+        "Correo al cliente",
+      ],
+      [
+        "Nueva reserva",
+        "Hora solicitada",
+        "Formulario web",
+        "Agenda actualizada",
+        "Horario reservado",
+        "Recordatorio programado",
+        "Un día antes de la cita",
+      ],
+      [
+        "Control de stock",
+        "Stock bajo",
+        "Quedan 3 unidades",
+        "Orden preparada",
+        "Pendiente de aprobación",
+        "Aviso enviado",
+        "Equipo de compras",
+      ],
+    ];
+    const buttons = document.querySelectorAll(".demo button");
+    buttons.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          buttons.forEach((x) => x.setAttribute("aria-pressed", x === b));
+          const d = demos[i];
+          $(".panel").innerHTML =
+            '<div class="bar"><strong>' +
+            d[0] +
+            '</strong><span class="badge">●　Completado</span></div>' +
+            [1, 3, 5]
+              .map(
+                (n, j) =>
+                  '<div class="task"><div class="icon">' +
+                  ["↓", "↻", "✉"][j] +
+                  "</div><div><b>" +
+                  d[n] +
+                  "</b><small>" +
+                  d[n + 1] +
+                  '</small></div><div class="tick">✓</div></div>',
+              )
+              .join("");
+        }),
+    );
+    buttons[0].click();
+    document.querySelectorAll(".grid a").forEach((link) =>
+      link.addEventListener("click", () => {
+        $("#servicio").value = link.dataset.service;
+      }),
+    );
+  })();
+</script>
