@@ -1,0 +1,50 @@
+<header>
+  <div class="row">
+    <a class="logo" href="/">
+      <svg width="27" height="28" viewBox="0 0 36 36">
+        <path
+          fill="currentColor"
+          d="M1 35V1H21A12.5 12.5 0 0 1 21 26L14 29V19L21 17A4 4 0 0 0 21 9H10V33Z"
+        />
+      </svg>
+      Platonia
+    </a>
+    <nav>
+      <a href="/#servicios">Servicios</a>
+      <a href="/nosotros">Nosotros</a>
+      <a href="/#proceso">Cómo trabajamos</a>
+      <a href="#contacto">Contacto</a>
+      <button class="assistant">Asistente IA</button>
+      <a class="assistant" href="https://wa.me/56997076130">
+        WhatsApp
+      </a>
+    </nav>
+    <a class="pill" href="#contacto">
+      Conversemos
+    </a>
+    <button class="menu" aria-label="Menú" aria-expanded="false">
+      ☰
+    </button>
+  </div>
+</header>
+<script is:inline>
+  (() => {
+    const $ = (s) => document.querySelector(s),
+      menu = $(".menu"),
+      nav = $("nav");
+    menu.onclick = () =>
+      menu.setAttribute("aria-expanded", nav.classList.toggle("open"));
+    $(".assistant").onclick = () =>
+      document.dispatchEvent(new CustomEvent("platonia:open-chat"));
+    const closeMenu = () => {
+      nav.classList.remove("open");
+      menu.setAttribute("aria-expanded", "false");
+    };
+    nav.onclick = closeMenu;
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !nav.classList.contains("open")) return;
+      closeMenu();
+      menu.focus();
+    });
+  })();
+</script>

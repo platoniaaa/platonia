@@ -1,17 +1,105 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import About from '../components/About.astro';
-import ContactForm from '../components/ContactForm.astro';
-import ChatBot from '../components/ChatBot.astro';
-import Footer from '../components/Footer.astro';
+import Layout from "../layouts/Layout.astro";
+import ChatBot from "../components/ChatBot.astro";
+import ContactForm from "../components/ContactForm.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import "../styles/home.css";
+
+const values = [
+  ["Accesibilidad", "La tecnología de calidad no debería ser un lujo."],
+  ["Innovación con propósito", "Tecnología que resuelve problemas reales."],
+  ["Cercanía", "Trabajamos codo a codo, hablando tu idioma."],
+  ["Transparencia", "Sin letra chica. Siempre sabes qué contratas."],
+  ["Excelencia técnica", "Detrás de cada solución, cuidamos cada detalle."],
+];
+
+const founders = [
+  {
+    name: "Ignacio Calderón",
+    role: "Fundador y CEO",
+    bio: "Ingeniero Civil Industrial de la USACH, especializado en automatización de procesos y ciencia de datos.",
+    photo: "/img/ignacio.jpg",
+  },
+  {
+    name: "Sebastián Quiroz",
+    role: "Cofundador",
+    bio: "Cofundador de Platonia.",
+    photo: "",
+    initials: "SQ",
+  },
+];
 ---
 
 <Layout
-  title="Nosotros | Platonia — Startup tecnológica chilena para pymes"
-  description="Conoce a Platonia: una startup chilena que combina la sabiduría clásica de Platón con la inteligencia artificial para democratizar la tecnología en pymes y microempresas."
+  title="Nosotros | Platonia — Startup tecnológica chilena para empresas y pymes"
+  description="Conoce a Platonia: una startup chilena que combina la sabiduría clásica de Platón con la inteligencia artificial para democratizar la tecnología en empresas de todos los tamaños."
 >
-  <About />
-  <ContactForm />
+  <div class="landing">
+    <SiteHeader />
+    <div class="about-hero">
+      <h1>Somos <span>Platonia.</span></h1>
+      <p>
+        Nuestro nombre combina la sabiduría clásica de Platón con la inteligencia
+        artificial. Somos una startup chilena que busca poner las herramientas
+        más poderosas del mundo digital al alcance de las empresas, grandes y
+        pequeñas.
+      </p>
+    </div>
+    <div class="light">
+      <section class="mission fade-up">
+        <b>Nuestra misión</b>
+        <p>
+          Democratizar el acceso a soluciones digitales de alto nivel para
+          empresas de todos los tamaños.
+        </p>
+      </section>
+    </div>
+    <section id="equipo">
+      <h2 class="fade-up">Quiénes somos.</h2>
+      <div class="team">
+        {founders.map((f) => (
+          <div class="person fade-up">
+            {f.photo ? (
+              <img src={f.photo} alt={f.name} loading="lazy" />
+            ) : (
+              <div class="initials" aria-hidden="true">{f.initials}</div>
+            )}
+            <h3>{f.name}</h3>
+            <b>{f.role}</b>
+            <p>{f.bio}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+    <div class="light">
+      <section id="valores">
+        <h2 class="fade-up">Lo que nos importa.</h2>
+        <div class="values">
+          {values.map(([title, desc]) => (
+            <div class="fade-up">
+              <h3>{title}</h3>
+              <p>{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+    <div class="contact">
+      <section id="contacto">
+        <div>
+          <h2>Hablemos de tu proyecto.</h2>
+          <p>La primera reunión de diagnóstico es gratis.</p>
+          <a href="mailto:contacto@platonia.cl">contacto@platonia.cl</a>
+          <br />
+          <a href="https://wa.me/56997076130">WhatsApp +56 9 9707 6130</a>
+          <p>Santiago, Chile</p>
+        </div>
+        <ContactForm />
+      </section>
+    </div>
+    <footer>
+      © Platonia · Santiago, Chile<a href="#">Volver arriba ↑</a>
+    </footer>
+  </div>
   <ChatBot />
-  <Footer />
 </Layout>
