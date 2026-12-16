@@ -4,6 +4,11 @@ import ChatBot from "../components/ChatBot.astro";
 import ContactForm from "../components/ContactForm.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import "../styles/home.css";
+// Para publicar una novedad, agrégala arriba de esta lista: [fecha, título, texto]
+const news = [
+  ["Diciembre 2026", "Agenda tu reunión en la web", "Elige día y hora en el formulario y te confirmamos."],
+  ["Diciembre 2026", "Sitio en cuatro idiomas", "Ahora nos puedes leer en español, inglés, portugués y alemán."],
+];
 const services = [
   ["Páginas web a medida", "Presencia Digital", "Sitios para mostrar, vender y atender a tus clientes.", "web"],
   ["Automatización", "Automatización", "Convierte consultas en respuestas listas para revisar.", "ia"],
@@ -83,6 +88,18 @@ const services = [
               lanzamiento.
             </p>
           </div>
+        </div>
+      </section>
+      <section id="novedades">
+        <h2 class="fade-up">Novedades.</h2>
+        <div class="news">
+          {news.map(([date, title, text]) => (
+            <article class="fade-up">
+              <small>{date}</small>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
         </div>
       </section>
       <section id="por-que-platonia" class="why fade-up">

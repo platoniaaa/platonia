@@ -71,6 +71,13 @@
     "Día": ["Day", "Dia", "Tag"],
     "Hora (Chile)": ["Time (Chile)", "Horário (Chile)", "Uhrzeit (Chile)"],
     "Cualquiera": ["Any", "Qualquer", "Beliebig"],
+    "Novedades": ["News", "Novidades", "Neuigkeiten"],
+    "Novedades.": ["What's new.", "Novidades.", "Neuigkeiten."],
+    "Diciembre 2026": ["December 2026", "Dezembro de 2026", "Dezember 2026"],
+    "Agenda tu reunión en la web": ["Book your meeting online", "Agende sua reunião pelo site", "Termin online anfragen"],
+    "Elige día y hora en el formulario y te confirmamos.": ["Pick a day and time in the form and we'll confirm.", "Escolha dia e horário no formulário e confirmamos.", "Wähle Tag und Uhrzeit im Formular, wir bestätigen den Termin."],
+    "Sitio en cuatro idiomas": ["Our site in four languages", "Site em quatro idiomas", "Website in vier Sprachen"],
+    "Ahora nos puedes leer en español, inglés, portugués y alemán.": ["You can now read us in Spanish, English, Portuguese and German.", "Agora você pode nos ler em espanhol, inglês, português e alemão.", "Du kannst uns jetzt auf Spanisch, Englisch, Portugiesisch und Deutsch lesen."],
     // Nosotros
     "Somos": ["We are", "Somos a", "Wir sind"],
     "Nuestro nombre combina la sabiduría clásica de Platón con la inteligencia artificial. Somos una empresa chilena que busca poner las herramientas más poderosas del mundo digital al alcance de las empresas, grandes y pequeñas.": ["Our name combines Plato's classical wisdom with artificial intelligence. We are a Chilean company that wants to put the most powerful digital tools within reach of companies, large and small.", "Nosso nome combina a sabedoria clássica de Platão com a inteligência artificial. Somos uma empresa chilena que quer colocar as ferramentas digitais mais poderosas ao alcance das empresas, grandes e pequenas.", "Unser Name verbindet die klassische Weisheit Platons mit künstlicher Intelligenz. Wir sind ein chilenisches Unternehmen, das die stärksten digitalen Werkzeuge für große und kleine Firmen zugänglich machen will."],
