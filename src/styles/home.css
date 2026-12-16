@@ -884,3 +884,56 @@ body {
   .landing .svc.tall .svc-text,
   .landing .svc.tall:last-child .svc-text { padding: 20px; }
 }
+
+/* Cinco cuadros iguales y alineados */
+.landing .svc-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.landing .svc.wide,
+.landing .svc.tall,
+.landing .svc.tall:last-child {
+  grid-column: auto;
+  aspect-ratio: 1;
+  justify-content: center;
+  text-align: center;
+}
+.landing .svc.wide .svc-text,
+.landing .svc.tall .svc-text,
+.landing .svc.tall:last-child .svc-text { padding: 16px; height: 100%; }
+.landing .svc .svc-text { display: grid; grid-template-rows: 1fr 1fr; gap: 10px; }
+.landing .svc h3 { align-self: end; font-size: 18px; line-height: 1.25; }
+.landing .svc p { align-self: start; margin-top: 0; font-size: 14px; line-height: 1.45; }
+@media (max-width: 960px) {
+  .landing .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .landing .svc.wide,
+  .landing .svc.tall { aspect-ratio: auto; min-height: 150px; }
+  .landing .svc.tall:last-child { grid-column: span 2; }
+}
+@media (max-width: 700px) {
+  .landing .svc-grid { grid-template-columns: 1fr; gap: 10px; }
+  .landing .svc.wide,
+  .landing .svc.tall,
+  .landing .svc.tall:last-child { grid-column: auto; min-height: 0; }
+  .landing .svc .svc-text { grid-template-rows: auto auto; gap: 6px; }
+}
+/* Mismo tamaño de título y todo a la misma altura */
+@media (min-width: 701px) {
+  .landing .svc .svc-text { grid-template-rows: 48px auto; align-content: center; }
+  .landing .svc.wide h3,
+  .landing .svc.tall h3 { align-self: center; font-size: 18px; }
+}
+.landing .svc.wide h3,
+.landing .svc.tall h3 { font-size: 18px; }
+
+/* El ícono hace de "P": misma altura que las mayúsculas y sobre la misma línea */
+.landing .logo .word { display: block; font-size: 25px; line-height: 1; white-space: nowrap; }
+.landing .logo .word svg {
+  display: inline-block;
+  width: 0.76em;
+  height: 0.78em;
+  margin-right: 0.04em;
+  vertical-align: baseline;
+}
+@media (min-width: 961px) {
+  .landing .svc.wide .svc-text,
+  .landing .svc.tall .svc-text,
+  .landing .svc.tall:last-child .svc-text { align-content: start; padding-top: 40px; }
+}
